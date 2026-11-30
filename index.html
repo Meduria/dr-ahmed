@@ -404,6 +404,7 @@ input:focus,select:focus{transform:translateY(-2px)}
 .soc.tt:hover{background:#111;box-shadow:-3px -3px 0 #25f4ee,3px 3px 0 #fe2c55,0 14px 28px rgba(0,0,0,.4)}
 .soc.fb:hover{background:#1877f2}
 .reveal-hero>*:nth-child(5){animation-delay:.48s}
+#pcredit{display:block;margin-top:14px;font-size:.78rem;color:rgba(255,255,255,.6)}
 </style>
 </head>
 <body>
@@ -492,6 +493,7 @@ input:focus,select:focus{transform:translateY(-2px)}
             <p id="ptext"></p>
             <ul id="plist"></ul>
             <a class="btn light" href="#book" data-book id="pbtn">Book appointment</a>
+            <small id="pcredit"></small>
           </div>
         </div>
       </div>
@@ -729,18 +731,18 @@ const data={
   knee:{t:'Knee problems',img:[U('1594882645126-14020914d58d'),U('1576091160399-112ba8d25d1d')],alt:'A runner stopping to hold a painful knee',
     p:'Knee pain often comes from a twisted ligament, a torn meniscus or wear in the joint. Many cases settle without surgery; others are repaired with keyhole arthroscopy.',
     l:['ACL tears','Meniscus injuries','Arthritis','Knee replacement'],r:'Knee problem'},
-  hip:{t:'Hip disorders',img:[U('1516307365426-bea591f05011'),U('1447452001602-7090c7ab2db3'),U('1581009146145-b5ef050c2e1e')],alt:'An older person holding their hip while walking',
-    p:'Hip pain can show up in the groin, thigh or buttock and make stairs and long walks hard. Treatment ranges from medication and physiotherapy to hip replacement.',
-    l:['Hip arthritis','Persistent hip pain','Hip replacement'],r:'Hip disorder'},
+  hip:{t:'Hip injuries and disorders',img:['https://www.footlevelers.com/wp-content/uploads/2018/05/hip-injury-prevention.jpg',U('1516307365426-bea591f05011'),U('1447452001602-7090c7ab2db3')],alt:'An athlete running, a common cause of hip strains and overuse injuries',credit:'Photo: Foot Levelers',
+    p:'Hip pain can come from sport and overuse, such as muscle strains and tendon or bursa irritation, or from arthritis in the joint itself. Treatment ranges from rest and physiotherapy to hip replacement.',
+    l:['Hip flexor strain','IT band syndrome','Trochanteric bursitis','Hip arthritis','Hip replacement'],r:'Hip disorder'},
   spine:{t:'Back and spine',img:[U('1591258370814-01609b341790'),U('1544161515-4ab6ce6db874'),U('1579684385127-1ef15d508118')],alt:'A woman holding her lower back in pain',
     p:'Most back pain improves with the right exercise and medication. Surgery is considered only for nerve compression or deformity that does not respond to other care.',
     l:['Back pain','Disc herniation','Sciatica','Scoliosis'],r:'Back or spine'},
   shoulder:{t:'Shoulder injuries',img:[U('1599058917765-a780eda07a3e'),U('1571019613454-1cb2f99b2d8b'),U('1584982751601-97dcc096659c')],alt:'A man rubbing a sore shoulder',
     p:'Pain when lifting your arm or sleeping on your side often points to the rotator cuff. Early assessment helps decide between rehabilitation and repair.',
     l:['Rotator cuff tears','Shoulder instability','Frozen shoulder'],r:'Shoulder injury'},
-  fracture:{t:'Fractures and trauma',img:[U('1530026405186-ed1f139313f8'),U('1603398938378-e54eab029d56')],alt:'A person with an arm in a cast',
-    p:'After a fall, road accident or sports injury, a quick assessment and stable fixation give bones the best chance to heal well.',
-    l:['Broken bones','Sports injuries','Complex trauma'],r:'Fracture or trauma'}
+  fracture:{t:'Fractures and trauma',img:['https://firstaidforlife.org.uk/wp-content/uploads/2015/04/car-accident-1024x682.jpg','https://firstaidforlife.org.uk/wp-content/uploads/2015/04/Dollarphotoclub_64852647-1024x682.jpg'],alt:'The scene of a road traffic accident',credit:'Photo: First Aid for Life',
+    p:'Road accidents, falls and sports injuries can break bones and damage joints. Quick assessment and stable fixation give bones the best chance to heal well.',
+    l:['Road accident injuries','Broken bones','Sports injuries','Complex trauma'],r:'Fracture or trauma'}
 };
 // try each candidate photo in turn; fall back to the gradient if all fail
 function loadImg(el,list,alt){
@@ -755,7 +757,7 @@ function show(k){
   document.querySelectorAll('.region').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k));
   panel.classList.remove('swap');void panel.offsetWidth;panel.classList.add('swap');
   loadImg(document.getElementById('pimg'),d.img,d.alt);
-  document.getElementById('ptitle').textContent=d.t;
+  document.getElementById('ptitle').textContent=d.t;document.getElementById('pcredit').textContent=d.credit||'';
   document.getElementById('ptext').textContent=d.p;
   document.getElementById('plist').innerHTML=d.l.map(x=>'<li>'+x+'</li>').join('');
   panel.dataset.reason=d.r;

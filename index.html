@@ -188,6 +188,51 @@ input:focus,select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 
 @media (max-width:520px){.why-grid,.track{grid-template-columns:1fr}.stage .ph{aspect-ratio:4/3}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+/* bone health / osteoporosis */
+.bone{position:relative;overflow:hidden;color:#fff;background:linear-gradient(160deg,#0a2036 0%,#0e3a5c 100%)}
+.bone::before,.bone::after{content:"";position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;animation:drift 16s ease-in-out infinite alternate}
+.bone::before{width:420px;height:420px;background:#1f7aff;left:-140px;top:-120px}
+.bone::after{width:360px;height:360px;background:#37c9b3;right:-100px;bottom:-100px;animation-delay:-6s}
+.bone .wrap{position:relative;z-index:1}
+.bone-head{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#7fe0d0;margin-bottom:12px}
+.bone .lede{color:rgba(255,255,255,.82);max-width:62ch}
+.date-badge{width:190px;border-radius:26px;background:#fff;color:var(--ink);text-align:center;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.35);transform:rotate(-6deg);animation:sway 7s ease-in-out infinite;transition:transform .4s}
+.date-badge:hover{transform:rotate(0) scale(1.06)}
+.date-badge span{display:block;background:var(--blue);color:#fff;font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.85rem;padding:10px 0}
+.date-badge b{display:block;font:800 5.4rem/1 var(--display);margin-top:8px;color:var(--ink)}
+.date-badge small{display:block;padding:0 0 18px;color:var(--ink-2);font-weight:500}
+@keyframes sway{0%,100%{transform:rotate(-6deg) translateY(0)}50%{transform:rotate(-2deg) translateY(-12px)}}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.pillar{border-radius:var(--radius);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),background .35s,box-shadow .35s}
+.pillar:hover{background:rgba(255,255,255,.12);box-shadow:0 26px 50px rgba(0,0,0,.35)}
+.pillar .ph{aspect-ratio:4/3}
+.pillar .ph img{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.pillar:hover .ph img{transform:scale(1.12)}
+.pt{padding:24px 26px 28px;position:relative}
+.pt span{position:absolute;right:22px;top:14px;font:800 2.6rem var(--display);color:rgba(255,255,255,.14);transition:color .3s,transform .4s}
+.pillar:hover .pt span{color:#7fe0d0;transform:scale(1.15)}
+.pt h3{font-size:1.6rem;margin-bottom:8px}
+.pt p{color:rgba(255,255,255,.8);font-size:.98rem}
+.donate{margin-top:28px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap;padding:34px 38px;border-radius:26px;background:linear-gradient(120deg,rgba(255,90,110,.22),rgba(21,101,216,.28));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
+.donate-txt{display:flex;gap:22px;align-items:center;flex:1 1 440px}
+.donate-txt h3{font-size:1.7rem;margin-bottom:6px}
+.donate-txt p{color:rgba(255,255,255,.82);max-width:58ch;font-size:.98rem}
+.heart-wrap{flex:none;width:64px;height:64px;border-radius:50%;background:#ff5a6e;display:grid;place-items:center;color:#fff;animation:heartbeat 1.6s ease-in-out infinite}
+.heart-wrap svg{width:30px;height:30px}
+@keyframes heartbeat{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(255,90,110,.6)}15%{transform:scale(1.14)}30%{transform:scale(1)}45%{transform:scale(1.1);box-shadow:0 0 0 18px rgba(255,90,110,0)}}
+.donate-btns{display:flex;gap:14px;flex-wrap:wrap}
+.btn.donate-btn{background:#ff5a6e;color:#fff;font-size:1.05rem;padding:17px 30px}
+.btn.donate-btn:hover{background:#ec3f55;box-shadow:0 14px 30px rgba(255,90,110,.5)}
+.btn.donate-btn .heart{animation:heartbeat 1.6s ease-in-out infinite}
+.bone-cta{margin-top:26px;text-align:center;color:rgba(255,255,255,.8)}
+.bone-cta a{color:#fff;font-weight:700;text-underline-offset:4px}
+@media (max-width:900px){
+  .bone-head,.pillars{grid-template-columns:1fr}
+  .bone-head{gap:36px}.date-badge{width:160px}
+  .donate{padding:26px}.donate-btns{width:100%}
+}
+
 /* ===================== MOTION LAYER ===================== */
 #prog{position:fixed;top:0;left:0;right:0;height:4px;z-index:40;background:linear-gradient(90deg,#4aa3ff,var(--blue),#7fe0d0);transform:scaleX(0);transform-origin:left}
 .logo::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#4aa3ff;margin-right:10px;animation:beat 2.2s infinite}
@@ -347,6 +392,18 @@ input:focus,select:focus{transform:translateY(-2px)}
   .track::before{transform:none!important}.track:not(.in) .stage::before{transform:none!important}
   #prog{display:none}
 }
+
+/* hero social icons */
+.social{display:flex;align-items:center;gap:12px;margin-top:30px}
+.social>span{font-weight:700;font-size:.92rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75);margin-right:6px}
+.soc{position:relative;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.14);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.32);transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .3s,border-color .3s,box-shadow .3s}
+.soc svg{width:21px;height:21px;transition:transform .45s cubic-bezier(.3,1.6,.5,1)}
+.soc:hover{transform:translateY(-6px) scale(1.1);border-color:transparent;box-shadow:0 14px 28px rgba(0,0,0,.4)}
+.soc:hover svg{transform:rotate(360deg) scale(1.08)}
+.soc.ig:hover{background:linear-gradient(45deg,#f9a03a,#e1306c 50%,#833ab4)}
+.soc.tt:hover{background:#111;box-shadow:-3px -3px 0 #25f4ee,3px 3px 0 #fe2c55,0 14px 28px rgba(0,0,0,.4)}
+.soc.fb:hover{background:#1877f2}
+.reveal-hero>*:nth-child(5){animation-delay:.48s}
 </style>
 </head>
 <body>
@@ -360,6 +417,7 @@ input:focus,select:focus{transform:translateY(-2px)}
       <li><a href="#conditions">Conditions</a></li>
       <li><a href="#care">Treatments</a></li>
       <li><a href="#recovery">Recovery</a></li>
+      <li><a href="#osteoporosis">Bone health</a></li>
       <li><a href="#faq">Questions</a></li>
       <li><a href="#contact">Contact</a></li>
       <li><a class="btn" href="#book" data-book>Book appointment</a></li>
@@ -371,7 +429,7 @@ input:focus,select:focus{transform:translateY(-2px)}
   <!-- HERO -->
   <div class="hero">
     <div class="bg ph">
-      <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1800&q=80" alt="A runner mid-stride on an open road at sunrise" onerror="this.remove()">
+      <img data-src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=1800&q=80|https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?auto=format&fit=crop&w=1800&q=80|https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1800&q=80" alt="A runner mid-stride on an open road at sunrise">
     </div>
     <div class="deco" aria-hidden="true">
       <span class="orb o1" data-depth="40"></span>
@@ -389,6 +447,12 @@ input:focus,select:focus{transform:translateY(-2px)}
         <div class="cta">
           <a class="btn" href="#book" data-book>Book appointment</a>
           <a class="btn ghost" href="#conditions">Find your condition</a>
+        </div>
+        <div class="social">
+          <span>Follow us</span>
+          <a class="soc ig" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913.306.788.717 1.459 1.384 2.126.667.666 1.336 1.079 2.126 1.384.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558.788-.306 1.459-.718 2.126-1.384.666-.667 1.079-1.335 1.384-2.126.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913-.306-.789-.718-1.459-1.384-2.126C21.319 1.347 20.651.935 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678c-3.405 0-6.162 2.76-6.162 6.162 0 3.405 2.76 6.162 6.162 6.162 3.405 0 6.162-2.76 6.162-6.162 0-3.405-2.76-6.162-6.162-6.162zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405c0 .795-.646 1.44-1.44 1.44-.795 0-1.44-.646-1.44-1.44 0-.794.646-1.439 1.44-1.439.793-.001 1.44.645 1.44 1.439z"/></svg></a>
+          <a class="soc tt" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+          <a class="soc fb" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
         </div>
         <div class="facts">
           <span><b>8+</b>years in practice</span>
@@ -441,7 +505,7 @@ input:focus,select:focus{transform:translateY(-2px)}
       <p class="lede">Most patients do not need an operation. When surgery is the right call, the aim is smaller incisions and a faster return to normal life.</p>
       <div class="care-grid">
         <article class="card photo c1">
-          <div class="ph"><img src="https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=80" alt="Athlete training on a running track" loading="lazy" onerror="this.remove()"></div>
+          <div class="ph"><img data-src="https://images.unsplash.com/photo-1594882645126-14020914d58d?auto=format&fit=crop&w=1000&q=80|https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=1000&q=80" alt="A man stopping a jog to hold his sore knee" loading="lazy"></div>
           <div class="t"><h3>Sports injury care</h3><p>Ligament and meniscus repair for athletes and weekend players alike.</p></div>
         </article>
         <article class="card mint c2">
@@ -475,7 +539,7 @@ input:focus,select:focus{transform:translateY(-2px)}
       </div>
       <div class="track">
         <article class="stage">
-          <div class="ph"><img data-src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=700&q=80|https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=700&q=80" alt="A physiotherapist helping a patient with a gentle exercise" loading="lazy"></div>
+          <div class="ph"><img data-src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=700&q=80|https://images.unsplash.com/photo-1571772996211-2f02c9727629?auto=format&fit=crop&w=700&q=80" alt="A physiotherapist helping a patient with a gentle exercise" loading="lazy"></div>
           <time>First days</time>
           <h3>Rest and first steps</h3>
           <p>Pain control, safe movement and your first guided steps, often with a walker or crutches.</p>
@@ -487,13 +551,13 @@ input:focus,select:focus{transform:translateY(-2px)}
           <p>Regular physiotherapy to restore range of motion and wake up the muscles around the joint.</p>
         </article>
         <article class="stage">
-          <div class="ph"><img data-src="https://images.unsplash.com/photo-1447452001602-7090c7ab2db3?auto=format&fit=crop&w=700&q=80" alt="An older couple walking together outdoors" loading="lazy"></div>
+          <div class="ph"><img data-src="https://images.unsplash.com/photo-1447452001602-7090c7ab2db3?auto=format&fit=crop&w=700&q=80|https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=700&q=80" alt="An older couple walking together outdoors" loading="lazy"></div>
           <time>Weeks 6 to 12</time>
           <h3>Back to daily life</h3>
           <p>Longer walks, stairs, driving and work, with your surgeon checking your progress.</p>
         </article>
         <article class="stage">
-          <div class="ph"><img data-src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=80" alt="A runner on an open road" loading="lazy"></div>
+          <div class="ph"><img data-src="https://images.unsplash.com/photo-1551632811-561732d1e306?auto=format&fit=crop&w=700&q=80|https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=80" alt="A runner on an open road" loading="lazy"></div>
           <time>3 months and beyond</time>
           <h3>Doing what you love</h3>
           <p>A return to sport, travel and play, with a plan to keep the joint strong for years.</p>
@@ -503,6 +567,52 @@ input:focus,select:focus{transform:translateY(-2px)}
         <p>Timelines are typical, not promises. Your own plan depends on your condition, your age and the procedure you have.</p>
         <a class="btn" href="#book" data-book>Plan my recovery</a>
       </div>
+    </div>
+  </section>
+
+  <!-- BONE HEALTH -->
+  <section class="bone" id="osteoporosis">
+    <div class="wrap">
+      <div class="bone-head">
+        <div class="date-badge" aria-label="October 20">
+          <span>October</span><b>20</b><small>every year</small>
+        </div>
+        <div>
+          <p class="eyebrow">Bone health</p>
+          <h2>World Osteoporosis Day</h2>
+          <p class="lede">Osteoporosis is called a silent disease because bones can weaken for years with no pain, and the first sign is often a fracture. Every October 20, the International Osteoporosis Foundation leads a global campaign to change that.</p>
+        </div>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar">
+          <div class="ph"><img data-src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=80|https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=80" alt="Young adults lifting weights together" loading="lazy"></div>
+          <div class="pt"><span>01</span><h3>Exercise and nutrition</h3><p>Weight-bearing and strength exercise, plus enough calcium, protein and vitamin D, help build and keep strong bones.</p></div>
+        </article>
+        <article class="pillar">
+          <div class="ph"><img data-src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=800&q=80|https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=800&q=80" alt="A colorful bowl of fresh vegetables and grains" loading="lazy"></div>
+          <div class="pt"><span>02</span><h3>Safe habits at home</h3><p>Avoid smoking, keep alcohol low and make your home safer, with clear floors, good lighting and no loose rugs.</p></div>
+        </article>
+        <article class="pillar">
+          <div class="ph"><img data-src="https://images.unsplash.com/photo-1447452001602-7090c7ab2db3?auto=format&fit=crop&w=800&q=80|https://images.unsplash.com/photo-1516307365426-bea591f05011?auto=format&fit=crop&w=800&q=80" alt="An older couple walking together outdoors" loading="lazy"></div>
+          <div class="pt"><span>03</span><h3>Screening and treatment</h3><p>If you are older or at risk, ask about a bone density scan and treatment. It can lower the chance of a fracture.</p></div>
+        </article>
+      </div>
+
+      <div class="donate">
+        <div class="donate-txt">
+          <div class="heart-wrap"><svg class="heart" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.6 5 6 5c2 0 3.4 1.1 4 2.2h4c.6-1.1 2-2.2 4-2.2 3.4 0 5.1 3.6 3.6 6.9C19.5 16.4 12 21 12 21z"/></svg></div>
+          <div>
+            <h3>Support the International Osteoporosis Foundation</h3>
+            <p>The International Osteoporosis Foundation (IOF) educates the public and doctors about preventing, diagnosing and treating osteoporosis. You can donate to its work directly on its official website. Donations go to the IOF, not to this clinic.</p>
+          </div>
+        </div>
+        <div class="donate-btns">
+          <a class="btn donate-btn" href="https://osteoporosis.foundation/donate" target="_blank" rel="noopener noreferrer"><svg class="heart" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.1C.9 8.6 2.6 5 6 5c2 0 3.4 1.1 4 2.2h4c.6-1.1 2-2.2 4-2.2 3.4 0 5.1 3.6 3.6 6.9C19.5 16.4 12 21 12 21z"/></svg>Donate to the IOF</a>
+          <a class="btn ghost" href="https://www.worldosteoporosisday.org/" target="_blank" rel="noopener noreferrer">Learn about the campaign</a>
+        </div>
+      </div>
+      <p class="bone-cta">Worried about your own bones? <a href="#book" data-book>Book a bone health consultation</a></p>
     </div>
   </section>
 
@@ -619,16 +729,16 @@ const data={
   knee:{t:'Knee problems',img:[U('1594882645126-14020914d58d'),U('1576091160399-112ba8d25d1d')],alt:'A runner stopping to hold a painful knee',
     p:'Knee pain often comes from a twisted ligament, a torn meniscus or wear in the joint. Many cases settle without surgery; others are repaired with keyhole arthroscopy.',
     l:['ACL tears','Meniscus injuries','Arthritis','Knee replacement'],r:'Knee problem'},
-  hip:{t:'Hip disorders',img:[U('1581009146145-b5ef050c2e1e'),U('1559757175-0eb30cd8c063')],alt:'An older person holding their hip while walking',
+  hip:{t:'Hip disorders',img:[U('1516307365426-bea591f05011'),U('1447452001602-7090c7ab2db3'),U('1581009146145-b5ef050c2e1e')],alt:'An older person holding their hip while walking',
     p:'Hip pain can show up in the groin, thigh or buttock and make stairs and long walks hard. Treatment ranges from medication and physiotherapy to hip replacement.',
     l:['Hip arthritis','Persistent hip pain','Hip replacement'],r:'Hip disorder'},
-  spine:{t:'Back and spine',img:[U('1591258370814-01609b341790'),U('1579684385127-1ef15d508118')],alt:'A woman holding her lower back in pain',
+  spine:{t:'Back and spine',img:[U('1591258370814-01609b341790'),U('1544161515-4ab6ce6db874'),U('1579684385127-1ef15d508118')],alt:'A woman holding her lower back in pain',
     p:'Most back pain improves with the right exercise and medication. Surgery is considered only for nerve compression or deformity that does not respond to other care.',
     l:['Back pain','Disc herniation','Sciatica','Scoliosis'],r:'Back or spine'},
-  shoulder:{t:'Shoulder injuries',img:[U('1599058917765-a780eda07a3e'),U('1584982751601-97dcc096659c')],alt:'A man rubbing a sore shoulder',
+  shoulder:{t:'Shoulder injuries',img:[U('1599058917765-a780eda07a3e'),U('1571019613454-1cb2f99b2d8b'),U('1584982751601-97dcc096659c')],alt:'A man rubbing a sore shoulder',
     p:'Pain when lifting your arm or sleeping on your side often points to the rotator cuff. Early assessment helps decide between rehabilitation and repair.',
     l:['Rotator cuff tears','Shoulder instability','Frozen shoulder'],r:'Shoulder injury'},
-  fracture:{t:'Fractures and trauma',img:[U('1530026405186-ed1f139313f8')],alt:'A person with an arm in a cast',
+  fracture:{t:'Fractures and trauma',img:[U('1530026405186-ed1f139313f8'),U('1603398938378-e54eab029d56')],alt:'A person with an arm in a cast',
     p:'After a fall, road accident or sports injury, a quick assessment and stable fixation give bones the best chance to heal well.',
     l:['Broken bones','Sports injuries','Complex trauma'],r:'Fracture or trauma'}
 };
@@ -723,7 +833,7 @@ if(!RM&&'IntersectionObserver' in window){
     ['.finder h2, .finder .lede',''],['.regions .region','rv-left'],['.panel','rv-right'],
     ['#care h2, #care .lede',''],['.care-grid .card','rv-zoom'],
     ['.path-head > div',''],['.stage',''],['.path-foot','rv-zoom'],
-    [why,''],['.why-grid > div',''],['.faq h2, .faq .lede','rv-left'],['.faq details','rv-right'],
+    [why,''],['.why-grid > div',''],['.bone-head > div','rv-zoom'],['.pillar','rv-zoom'],['.donate','rv-zoom'],['.bone-cta',''],['.faq h2, .faq .lede','rv-left'],['.faq details','rv-right'],
     ['.final h2, .final p, .final .btn','rv-zoom'],['.foot > div','']
   ];
   groups.forEach(([sel,v])=>{
@@ -735,7 +845,7 @@ if(!RM&&'IntersectionObserver' in window){
 }else{document.querySelector('.track').classList.add('in')}
 
 // 3D tilt + cursor glow
-if(!RM&&HOVER)document.querySelectorAll('.card,.stage .ph').forEach(el=>{
+if(!RM&&HOVER)document.querySelectorAll('.card,.stage .ph,.pillar').forEach(el=>{
   el.addEventListener('pointermove',e=>{
     const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
     el.style.setProperty('--mx',(x*r.width)+'px');el.style.setProperty('--my',(y*r.height)+'px');
@@ -764,7 +874,7 @@ if('IntersectionObserver' in window){
   const so=new IntersectionObserver(es=>es.forEach(e=>{
     if(e.isIntersecting)links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id));
   }),{rootMargin:'-45% 0px -50% 0px'});
-  ['conditions','care','recovery','faq','contact'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});
+  ['conditions','care','recovery','osteoporosis','faq','contact'].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});
 }
 })();
 </script>
